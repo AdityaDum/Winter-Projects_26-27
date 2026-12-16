@@ -60,7 +60,7 @@ C2: features = |dv|
 
 ## C3
 - we have **208 unknowns** vs **168 training frames**, since the model has more freedom, it fits almost perfectly to training data.
-- both curves are tending towards **baseline** as we increase lambda, as lambda is large, `theta_hat = inv(A.T @ A + lambda * I) @ A.T @ b` tends to **0**, which means `y_hat` is predicted as **(0, 0)** which is the same as **baseline**.
+- both curves are tending towards **baseline** as we increase lambda, as lambda is large, `theta_hat = inv(A.T * A + lambda * I) @ A.T * b` tends to **0**, which means `y_hat` is predicted as **(0, 0)** which is the same as **baseline**.
 - **right side underfitting**, both training and testing errors are large 
 - **left side overfitting**, very low training error, very high testing error.
 
@@ -69,12 +69,22 @@ committed predictions.md to my local
 # MY PREDICTION
 I think that predictions will be more accurate at edges, as edge defects have stronger signals (~20 times in lecture, ~ 16 times in my data.) and they also sit above the 3*noise_std line. 
 
-Near the centre, the readings will be below the 3*noise_std line and get mixed with the noise.
+Near the center, the readings will be below the 3*noise_std line and get mixed with the noise.
 # Actual
 **mean position error for test frames with true distance < 0.4:** 0.1329797162282406\
 **mean position error for test frames with true distance > 0.6:** 0.266033786531216\
-**mean distance from centre of predictions:** 0.3918239650751134\
-**mean distance from centre of true positions:** 0.5386537986911301
+**mean distance from center of predictions:** 0.3918239650751134\
+**mean distance from center of true positions:** 0.5386537986911301
 
-correct prediction :)
+mean position error for test frames closer to center is less.
+
+wrong prediction:(
+
+the lambda penalty keeps the prediction closer to the center\
+see mean distance from center of prediction\
+so the predictions for near the center are pulled close to their original place and for near the edges they are pulled far away, leading to worse predictions.\
+Ridge basically acts as a penalty, so the model predictions keep weights smaller.
+
+
+
 

@@ -115,12 +115,9 @@ of 0.29753.
 Contrary to my prediction, the model locates defects near
 the centre more accurately than those near the edge.
 
-The mean predicted distance is considerably smaller than
-the mean true distance, indicating that the model tends
-to underestimate the distance of defects from the centre.
-This inward bias may be caused by regularisation shrinking
-the model weights.
+The mean predicted distance is smaller thanthe true distance, indicating that the modelunderestimates the distance of defects from the centre.
+This may be caused by regularisation shrinkingthe model weights.
 
 Therefore, although edge defects produce stronger voltage
-signals, they are not necessarily located more accurately
+signals, they're located less accurately
 by the ridge regression model.

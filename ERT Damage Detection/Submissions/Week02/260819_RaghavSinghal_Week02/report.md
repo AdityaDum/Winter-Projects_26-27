@@ -23,7 +23,7 @@ The main difference between the two curves is that one defect is driving the vol
 
 Althogh lecture example shows that the ration of median with defect farther from centre to the defect closer to centre is  about 20 times smaller but my dataset produces about 10.8 times smaller.
 
-The damaged frames that stay below $3 times text{noise_std}$ is 19.
+The damaged frames that stay below $`3 \times \text{noise\_std}`$ is 19.
 Their positions are:
 
 ```

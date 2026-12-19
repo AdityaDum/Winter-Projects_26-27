@@ -16,7 +16,7 @@ The main difference between the two curves is that one defect is driving the vol
 
 ## B2.
 
-!\[Figure 2](figures/fig2.png)
+![Figure 2](figures/fig2.png)
 
 * Median of largest change with defects closer than $0.3$ to the centre: `0.004340382292866707`
 * Median of largest change with defects farther than $0.7$ to the centre: `0.046820661053061485`

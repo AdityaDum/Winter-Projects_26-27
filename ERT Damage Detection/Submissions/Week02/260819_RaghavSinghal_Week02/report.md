@@ -10,7 +10,7 @@ Out of `dv` and `dv\_clean`, a real experiment will give me `dv` as real experim
 
 ## A3.
 
-!\[Figure 1](figures/fig1.png)
+![Figure 1](figures/fig1.png)
 
 The main difference between the two curves is that one defect is driving the voltage change in one direction while the other in opposite direction. From graph the crack like is creating positive voltage difference while moist like is creating negative voltage difference.
 
@@ -35,7 +35,7 @@ Their positions are:
 
 ## C1.
 
-!\[Figure 3](figures/fig3.png)
+![Figure 3](figures/fig3.png)
 
 * Test error at smallest $\\lambda$: `1.3584220536257805`
 * Best test error: `0.5785658019053089`
@@ -45,7 +45,7 @@ Our model can't beat the baseline because as from figure 1 we can see that the 2
 
 ## C2.
 
-!\[Figure 4](figures/fig4.png)
+![Figure 4](figures/fig4.png)
 
 Train and test error respectively at:
 

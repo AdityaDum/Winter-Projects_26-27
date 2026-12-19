@@ -136,15 +136,23 @@ plt.show()
 
 # C4: Compare with Scikit-learn
 
+# A is the two-column design matrix (offset=False)
 model = LinearRegression()
 model.fit(A, D["v"])
 
+# Convert resistivity coefficients into conductivity
+sigma1_sklearn = 1 / model.coef_[0]
+sigma2_sklearn = 1 / model.coef_[1]
+
 print("C4: Scikit-learn")
-print("Coefficients:", model.coef_)
+print("Sigma 1:", sigma1_sklearn, "S/m")
+print("Sigma 2:", sigma2_sklearn, "S/m")
 print("Intercept:", model.intercept_)
 
 print("\nOur three-parameter fit:")
-print(theta_offset)
+print("Sigma 1:", result_offset["sigma1"])
+print("Sigma 2:", result_offset["sigma2"])
+print("Voltage offset:", result_offset["v0"])
 
 # Electric fields
 

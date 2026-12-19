@@ -25,9 +25,9 @@ Residual RMS: 4.192039 mV
 We can see that the residual RMS is 4.192 mV which comparable to the noise standard deviation of 5mV. The residual plot also shows that most of the values are between +7mV and -7mV. Both these results together are a better explanation for the plots and thus the model I would trust.
 
 **C4**
-These results (Scikit-learn) match our least-squares solution but Scikit-learn returns the coefficients as [0.574435,3.844494,0.0] and a separate intercept of -0.073998 V, whereas our implementation includes the voltage offset directly as the third coefficient.
-This difference occurs because Scikit-learn uses fit_intercept=True by default. Since our design matrix already contains a column of ones to represent the voltage offset, Scikit-learn estimates the offset separately as its intercept, leaving the coefficient of the constant column as zero.
-Setting fit_intercept=False makes Scikit-learn estimate all three parameters directly through the design matrix, producing coefficients equivalent to our least-squares solution.
+The Scikit-learn results are almost identical to those of our three-parameter fit. Scikit-learn gives sigma_1 = 1.740838 S/m and sigma_2 = 0.260112 S/m, with an intercept of -0.073998 V. These values are nearly the same as our three-parameter fit, which gave sigma_1 = 1.740838 S/m, sigma_2 = 0.260112 S/m and v_0 = -0.073998 V.
+
+This happens because, even though we used a design matrix with only two columns (offset=False), LinearRegression() has fit_intercept=True by default. So, it automatically calculates the voltage offset as well, which is why its results match the three-parameter fit rather than the two-parameter fit.
 
 ## **Part D- Predict then Check**
 

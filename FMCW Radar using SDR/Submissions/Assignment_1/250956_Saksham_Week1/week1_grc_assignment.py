@@ -64,23 +64,22 @@ class week1_grc_assignment(gr.top_block, Qt.QWidget):
         ##################################################
         # Variables
         ##################################################
-        self.sweep_rate = sweep_rate = 1.0
+        self.sweep_rate = sweep_rate = 0.5
         self.samp_rate = samp_rate = 32000
         self.noise_amp = noise_amp = 0.3
-        self.freq = freq = 1000
-        self.bw = bw = 5000
+        self.bw = bw = 8000
 
         ##################################################
         # Blocks
         ##################################################
 
-        self._sweep_rate_range = qtgui.Range(0.5, 4.0, 0.1, 1.0, 200)
+        self._sweep_rate_range = qtgui.Range(0.5, 4.0, 0.1, 0.5, 200)
         self._sweep_rate_win = qtgui.RangeWidget(self._sweep_rate_range, self.set_sweep_rate, "Sweep Rate (Hz)", "eng_slider", float, QtCore.Qt.Horizontal)
         self.top_layout.addWidget(self._sweep_rate_win)
         self._noise_amp_range = qtgui.Range(0.0, 4.0, 0.05, 0.3, 200)
         self._noise_amp_win = qtgui.RangeWidget(self._noise_amp_range, self.set_noise_amp, "Noise Amplitude", "eng_slider", float, QtCore.Qt.Horizontal)
         self.top_layout.addWidget(self._noise_amp_win)
-        self._bw_range = qtgui.Range(2000, 10000, 100, 5000, 200)
+        self._bw_range = qtgui.Range(2000, 10000, 100, 8000, 200)
         self._bw_win = qtgui.RangeWidget(self._bw_range, self.set_bw, "Chirp Bandwidth (Hz)", "counter_slider", float, QtCore.Qt.Horizontal)
         self.top_layout.addWidget(self._bw_win)
         self.qtgui_waterfall_sink_x_0 = qtgui.waterfall_sink_c(
@@ -211,13 +210,10 @@ class week1_grc_assignment(gr.top_block, Qt.QWidget):
 
         self._qtgui_freq_sink_x_0_win = sip.wrapinstance(self.qtgui_freq_sink_x_0.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_freq_sink_x_0_win)
-        self._freq_range = qtgui.Range(-24000, 24000, 100, 1000, 200)
-        self._freq_win = qtgui.RangeWidget(self._freq_range, self.set_freq, "Frequency (Hz)", "counter_slider", float, QtCore.Qt.Horizontal)
-        self.top_layout.addWidget(self._freq_win)
         self.blocks_vco_c_0 = blocks.vco_c(samp_rate, (2 * 3.14159 * bw), 1)
         self.blocks_throttle2_0 = blocks.throttle( gr.sizeof_gr_complex*1, samp_rate, True, 0 if "auto" == "auto" else max( int(float(0.1) * samp_rate) if "auto" == "time" else int(0.1), 1) )
         self.blocks_add_xx_0 = blocks.add_vcc(1)
-        self.analog_sig_source_x_chirp = analog.sig_source_f(samp_rate, analog.GR_TRI_WAVE, sweep_rate, 1, 0, 0)
+        self.analog_sig_source_x_chirp = analog.sig_source_f(samp_rate, analog.GR_SAW_WAVE, sweep_rate, 1, 0, 0)
         self.analog_noise_source_x_0 = analog.noise_source_c(analog.GR_GAUSSIAN, noise_amp, 0)
 
 
@@ -265,12 +261,6 @@ class week1_grc_assignment(gr.top_block, Qt.QWidget):
     def set_noise_amp(self, noise_amp):
         self.noise_amp = noise_amp
         self.analog_noise_source_x_0.set_amplitude(self.noise_amp)
-
-    def get_freq(self):
-        return self.freq
-
-    def set_freq(self, freq):
-        self.freq = freq
 
     def get_bw(self):
         return self.bw

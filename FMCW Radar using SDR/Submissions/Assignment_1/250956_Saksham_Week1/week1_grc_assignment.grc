@@ -46,13 +46,13 @@ blocks:
     start: '2000'
     step: '100'
     stop: '10000'
-    value: '5000'
+    value: '8000'
     widget: counter_slider
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [168, 496.0]
+    coordinate: [208, 592.0]
     rotation: 0
     state: enabled
 - name: freq
@@ -75,7 +75,7 @@ blocks:
     bus_structure: null
     coordinate: [24, 120]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: noise_amp
   id: variable_qtgui_range
   parameters:
@@ -121,13 +121,13 @@ blocks:
     start: '0.5'
     step: '0.1'
     stop: '4.0'
-    value: '1.0'
+    value: '0.5'
     widget: eng_slider
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [24, 420]
+    coordinate: [16, 544.0]
     rotation: 0
     state: enabled
 - name: analog_noise_source_x_0
@@ -164,7 +164,7 @@ blocks:
     samp_rate: samp_rate
     showports: 'False'
     type: float
-    waveform: analog.GR_TRI_WAVE
+    waveform: analog.GR_SAW_WAVE
   states:
     bus_sink: false
     bus_source: false
@@ -192,7 +192,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [104, 272.0]
+    coordinate: [192, 264.0]
     rotation: 0
     state: disabled
 - name: blocks_add_xx_0
@@ -231,7 +231,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [880, 240]
+    coordinate: [880, 200.0]
     rotation: 0
     state: enabled
 - name: blocks_vco_c_0
